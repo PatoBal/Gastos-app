@@ -1,0 +1,523 @@
+/* Layout */
+.app {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 0 1rem 2rem;
+  min-height: 100dvh;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Header */
+.header {
+  padding: 1.5rem 0 1rem;
+  position: sticky;
+  top: 0;
+  background: var(--gray-50);
+  z-index: 10;
+}
+
+.month-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.month-nav h2 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  min-width: 160px;
+  text-align: center;
+}
+
+.btn-nav {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  border-radius: 50%;
+  background: var(--gray-100);
+  color: var(--gray-700);
+  transition: background 0.15s;
+}
+
+.btn-nav:hover {
+  background: var(--gray-200);
+}
+
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  background: white;
+  border-radius: var(--radius);
+  padding: 0.875rem 1rem;
+  box-shadow: var(--shadow);
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.summary-row.total {
+  border-top: 1px solid var(--gray-200);
+  padding-top: 0.375rem;
+  margin-top: 0.125rem;
+  font-weight: 600;
+}
+
+.summary-label {
+  font-size: 0.875rem;
+  color: var(--gray-500);
+}
+
+.summary-value {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.income { color: var(--green); }
+.expense { color: var(--red); }
+
+/* Add button */
+.btn-add {
+  display: block;
+  width: 100%;
+  padding: 0.75rem;
+  background: var(--green);
+  color: white;
+  font-weight: 600;
+  border-radius: var(--radius);
+  font-size: 0.9375rem;
+  transition: opacity 0.15s;
+}
+
+.btn-add:hover {
+  opacity: 0.9;
+}
+
+/* Form */
+.transaction-form {
+  background: white;
+  border-radius: var(--radius);
+  padding: 1rem;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.type-toggle {
+  display: flex;
+  border: 1px solid var(--gray-300);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.toggle-btn {
+  flex: 1;
+  padding: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: all 0.15s;
+  background: white;
+}
+
+.toggle-btn.active.income {
+  background: var(--green);
+  color: white;
+  border-color: var(--green);
+}
+
+.toggle-btn.active.expense {
+  background: var(--red);
+  color: white;
+  border-color: var(--red);
+}
+
+.form-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.btn-primary {
+  flex: 1;
+  padding: 0.625rem 1rem;
+  background: var(--green);
+  color: white;
+  font-weight: 600;
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+  transition: opacity 0.15s;
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+}
+
+.btn-primary:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.btn-secondary {
+  padding: 0.625rem 1rem;
+  background: var(--gray-100);
+  color: var(--gray-700);
+  font-weight: 500;
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+}
+
+.btn-sm {
+  padding: 0.375rem 0.75rem;
+  font-size: 0.8125rem;
+}
+
+/* Transaction list */
+.transaction-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.transaction-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  border-radius: var(--radius);
+  padding: 0.75rem;
+  box-shadow: var(--shadow);
+}
+
+.transaction-left {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-width: 0;
+}
+
+.transaction-category {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.transaction-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.transaction-desc {
+  font-weight: 500;
+  font-size: 0.9375rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.transaction-meta {
+  font-size: 0.75rem;
+  color: var(--gray-500);
+}
+
+.transaction-right {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.transaction-amount {
+  font-weight: 600;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.transaction-item.is-recurring-instance {
+  border-left: 3px solid var(--green);
+  background: #f0fdf4;
+}
+
+.transaction-actions {
+  display: flex;
+  gap: 0.125rem;
+}
+
+.btn-icon {
+  font-size: 0.875rem;
+  padding: 0.25rem;
+  opacity: 0.5;
+  transition: opacity 0.15s;
+}
+
+.btn-icon:hover {
+  opacity: 1;
+}
+
+/* Empty state */
+.empty-state {
+  text-align: center;
+  padding: 2rem;
+  color: var(--gray-500);
+  font-size: 0.9375rem;
+}
+
+/* Pie chart */
+.pie-chart-container {
+  background: white;
+  border-radius: var(--radius);
+  padding: 1rem;
+  box-shadow: var(--shadow);
+}
+
+.pie-chart-container h3 {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+  text-align: center;
+  color: var(--gray-700);
+}
+
+.chart-loading,
+.chart-empty {
+  text-align: center;
+  padding: 2rem;
+  color: var(--gray-500);
+  font-size: 0.875rem;
+  background: white;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+/* Link button */
+.btn-link {
+  color: var(--green);
+  font-weight: 500;
+  font-size: 0.875rem;
+  padding: 0.5rem;
+  text-align: center;
+  transition: opacity 0.15s;
+}
+
+.btn-link:hover {
+  opacity: 0.8;
+}
+
+/* Modal / Category Manager */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 100;
+  padding: 1rem;
+}
+
+@media (min-width: 500px) {
+  .modal-overlay {
+    align-items: center;
+  }
+}
+
+.modal {
+  background: white;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 420px;
+  max-height: 80vh;
+  overflow-y: auto;
+  padding: 1.25rem;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.modal-header h3 {
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.btn-close {
+  font-size: 1.5rem;
+  color: var(--gray-500);
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.btn-close:hover {
+  background: var(--gray-100);
+}
+
+.tab-bar {
+  display: flex;
+  border: 1px solid var(--gray-300);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+
+.tab {
+  flex: 1;
+  padding: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  background: white;
+  transition: all 0.15s;
+}
+
+.tab.active {
+  background: var(--green);
+  color: white;
+}
+
+.add-category-form {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.category-list {
+  list-style: none;
+}
+
+.category-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--gray-100);
+}
+
+.category-item:last-child {
+  border-bottom: none;
+}
+
+.category-name {
+  font-size: 0.9375rem;
+}
+
+.category-edit {
+  display: flex;
+  gap: 0.375rem;
+  width: 100%;
+  align-items: center;
+}
+
+.category-edit input {
+  flex: 1;
+}
+
+.category-actions {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.btn-icon-sm {
+  font-size: 0.8125rem;
+  padding: 0.25rem;
+  opacity: 0.5;
+  transition: opacity 0.15s;
+}
+
+.btn-icon-sm:hover {
+  opacity: 1;
+}
+
+/* Recurring checkbox */
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--gray-700);
+  cursor: pointer;
+}
+
+.checkbox-label input[type="checkbox"] {
+  width: auto;
+  accent-color: var(--green);
+}
+
+/* Recurring Manager */
+.recurring-list {
+  list-style: none;
+}
+
+.recurring-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding: 0.625rem 0;
+  border-bottom: 1px solid var(--gray-100);
+}
+
+.recurring-item:last-child {
+  border-bottom: none;
+}
+
+.recurring-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.recurring-desc {
+  font-weight: 500;
+  font-size: 0.9375rem;
+}
+
+.recurring-meta {
+  font-size: 0.75rem;
+  color: var(--gray-500);
+}
+
+.recurring-edit {
+  display: flex;
+  gap: 0.375rem;
+  align-items: center;
+}
+
+.recurring-edit input {
+  flex: 1;
+  min-width: 0;
+}
+
+.recurring-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+}
+
+.recurring-until {
+  color: var(--gray-500);
+  font-size: 0.8125rem;
+}
