@@ -14,15 +14,6 @@ function getCurrentMonthYear() {
   return { month: d.getMonth() + 1, year: d.getFullYear() }
 }
 
-function getShareData() {
-  const params = new URLSearchParams(window.location.search)
-  const sharedText = params.get('text') || params.get('title') || ''
-  if (!sharedText) return null
-  const parsed = parseSharedText(sharedText)
-  if (!parsed) return null
-  return parsed
-}
-
 export default function App() {
   const [{ month, year }, setMonthYear] = useState(getCurrentMonthYear)
   const [transactions, setTransactions] = useState([])
@@ -34,17 +25,35 @@ export default function App() {
   const [sharedData, setSharedData] = useState(null)
   const handledShare = useRef(false)
 
+  function handleSharedText(text) {
+    if (!text || handledShare.current) return
+    const parsed = parseSharedText(text)
+    if (!parsed) return
+    handledShare.current = true
+    setSharedData(parsed)
+    setShowForm(true)
+  }
+
   useEffect(() => {
     loadData()
   }, [month, year])
 
   useEffect(() => {
-    const data = getShareData()
-    if (data && !handledShare.current) {
-      handledShare.current = true
-      setSharedData(data)
-      setShowForm(true)
+    const params = new URLSearchParams(window.location.search)
+    const sharedText = params.get('text') || params.get('title') || ''
+    if (sharedText) {
+      handleSharedText(sharedText)
       window.history.replaceState(null, '', '/')
+    }
+  }, [])
+
+  useEffect(() => {
+    if ('launchQueue' in window) {
+      window.launchQueue.setConsumer(launchParams => {
+        if (!launchParams || handledShare.current) return
+        const sharedText = launchParams.text || launchParams.title || ''
+        if (sharedText) handleSharedText(sharedText)
+      })
     }
   }, [])
 
