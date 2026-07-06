@@ -27,11 +27,23 @@ export default function App() {
 
   function handleSharedText(text) {
     if (!text || handledShare.current) return
-    const parsed = parseSharedText(text)
-    if (!parsed) return
+    let parsed = parseSharedText(text)
+    if (!parsed) {
+      parsed = { description: text.substring(0, 80), amount: null }
+    }
     handledShare.current = true
     setSharedData(parsed)
     setShowForm(true)
+  }
+
+  function handleSharedURL(url) {
+    if (!url || handledShare.current) return
+    const parsed = parseSharedText(url)
+    if (parsed) {
+      handledShare.current = true
+      setSharedData(parsed)
+      setShowForm(true)
+    }
   }
 
   useEffect(() => {
@@ -40,9 +52,13 @@ export default function App() {
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search)
-    const sharedText = params.get('text') || params.get('title') || ''
-    if (sharedText) {
-      handleSharedText(sharedText)
+    const text = params.get('text') || params.get('title') || ''
+    const url = params.get('url') || ''
+    if (text) {
+      handleSharedText(text)
+      window.history.replaceState(null, '', '/')
+    } else if (url) {
+      handleSharedURL(url)
       window.history.replaceState(null, '', '/')
     }
   }, [])
@@ -51,8 +67,10 @@ export default function App() {
     if ('launchQueue' in window) {
       window.launchQueue.setConsumer(launchParams => {
         if (!launchParams || handledShare.current) return
-        const sharedText = launchParams.text || launchParams.title || ''
-        if (sharedText) handleSharedText(sharedText)
+        const text = launchParams.text || launchParams.title || ''
+        const url = launchParams.url || ''
+        if (text) handleSharedText(text)
+        else if (url) handleSharedURL(url)
       })
     }
   }, [])
